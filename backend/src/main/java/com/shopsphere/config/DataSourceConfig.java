@@ -12,6 +12,7 @@ import javax.sql.DataSource;
 /**
  * Explicit DataSource configuration for MySQL/TiDB.
  * All connection properties are sourced from environment variables.
+ * The bean is marked {@code @Primary} to override any auto‑configured datasource.
  */
 @Configuration
 public class DataSourceConfig {
@@ -31,16 +32,18 @@ public class DataSourceConfig {
     @Value("${DB_PASSWORD}")
     private String dbPassword;
 
+    /**
+     * Build the JDBC URL. TLS is enabled by default; set DB_TLS=false for local dev without TLS.
+     */
     private String jdbcUrl() {
         boolean tls = Boolean.parseBoolean(System.getenv().getOrDefault("DB_TLS", "true"));
         if (tls) {
             return String.format(
-                    "jdbc:mysql://%s:%d/%s?useSSL=true&requireSSL=true&sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3&allowPublicKeyRetrieval=false&serverTimezone=UTC",
+                    "jdbc:mysql://%s:%d/%s?useSSL=true&requireSSL=true&sslMode=VERIFY_IDENTITY"
+                    + "&enabledTLSProtocols=TLSv1.2,TLSv1.3&allowPublicKeyRetrieval=false&serverTimezone=UTC",
                     dbHost, dbPort, dbName);
         } else {
-            return String.format(
-                    "jdbc:mysql://%s:%d/%s?useSSL=false&serverTimezone=UTC",
-                    dbHost, dbPort, dbName);
+            return String.format("jdbc:mysql://%s:%d/%s?useSSL=false&serverTimezone=UTC", dbHost, dbPort, dbName);
         }
     }
 
