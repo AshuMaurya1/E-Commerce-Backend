@@ -6,15 +6,17 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Profile;
 
 import javax.sql.DataSource;
 
 /**
  * Explicit DataSource configuration for MySQL/TiDB.
  * All connection properties are sourced from environment variables.
- * The bean is marked {@code @Primary} to override any auto‑configured datasource.
+ * Active in 'prod' profile; 'dev' profile uses local H2 database in MySQL mode.
  */
 @Configuration
+@Profile("prod")
 public class DataSourceConfig {
 
     @Value("${DB_HOST}")

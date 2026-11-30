@@ -36,6 +36,8 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
 
     long countByActiveTrue();
 
+    long countByStockQuantityLessThanEqual(int quantity);
+
     @Query("SELECT COUNT(p) FROM Product p WHERE p.active = true AND p.stockQuantity <= p.lowStockThreshold")
     long countLowStockProducts();
 

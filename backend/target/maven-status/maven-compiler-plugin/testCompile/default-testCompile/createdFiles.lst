@@ -1,0 +1,11 @@
+com\shopsphere\address\AddressControllerTest.class
+com\shopsphere\order\OrderPaymentFlowTest.class
+com\shopsphere\review\ReviewAndAdminTest.class
+com\shopsphere\payment\PaymentSimulationGuardTest.class
+com\shopsphere\common\SlugUtilsTest.class
+com\shopsphere\product\ProductCategoryControllerTest.class
+com\shopsphere\auth\AuthControllerTest.class
+com\shopsphere\cart\CartAndCouponTest.class
+com\shopsphere\coupon\CouponServiceTest.class
+com\shopsphere\inventory\InventoryServiceTest.class
+com\shopsphere\ShopSphereApplicationTests.class
