@@ -1,10 +1,10 @@
-FROM maven:3.9-eclipse-temurin-25 AS build
+FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
-COPY backend/pom.xml ./
-COPY backend/src ./src
+COPY pom.xml ./
+COPY src ./src
 RUN mvn -B -DskipTests package
 
-FROM eclipse-temurin:25-jre
+FROM eclipse-temurin:21-jre
 WORKDIR /app
 COPY --from=build /app/target/shopsphere-backend-1.0.0.jar app.jar
 EXPOSE 8080
