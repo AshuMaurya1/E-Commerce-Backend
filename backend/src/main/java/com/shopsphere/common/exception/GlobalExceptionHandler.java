@@ -60,6 +60,12 @@ public class GlobalExceptionHandler {
                 .body(ApiResponse.error("Invalid parameter value for " + ex.getName()));
     }
 
+    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<Void>> handleNotReadable(org.springframework.http.converter.HttpMessageNotReadableException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiResponse.error("Malformed JSON request"));
+    }
+
     @ExceptionHandler({DataIntegrityViolationException.class, DuplicateKeyException.class})
     public ResponseEntity<ApiResponse<Void>> handleDataIntegrity(Exception ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
