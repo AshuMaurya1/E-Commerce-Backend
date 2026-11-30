@@ -1,0 +1,11 @@
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\address\AddressControllerTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\auth\AuthControllerTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\cart\CartAndCouponTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\common\SlugUtilsTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\coupon\CouponServiceTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\inventory\InventoryServiceTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\order\OrderPaymentFlowTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\payment\PaymentSimulationGuardTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\product\ProductCategoryControllerTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\review\ReviewAndAdminTest.java
+E:\E-Commerce-Backend\backend\src\test\java\com\shopsphere\ShopSphereApplicationTests.java
