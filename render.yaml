@@ -1,4 +1,7 @@
+name: shopsphere-blueprint
+name: shopsphere-backend-blueprint
 services:
+
   - type: web
     name: shopsphere-backend
     runtime: docker
