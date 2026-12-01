@@ -86,6 +86,13 @@
             <version>${springdoc.version}</version>
         </dependency>
 
+        <!-- ImageKit cloud image storage -->
+        <dependency>
+            <groupId>io.imagekit</groupId>
+            <artifactId>image-kit-java</artifactId>
+            <version>3.9.0</version>
+        </dependency>
+
         <!-- Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

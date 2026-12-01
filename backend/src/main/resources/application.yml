@@ -25,6 +25,11 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+  servlet:
+    multipart:
+      max-file-size: ${APP_MAX_IMAGE_SIZE_MB:5}MB
+      max-request-size: ${APP_MAX_IMAGE_REQUEST_SIZE_MB:25}MB
+
 app:
   jwt:
     secret: ${JWT_SECRET:}
@@ -51,9 +56,10 @@ app:
     cloud-name: ${CLOUDINARY_CLOUD_NAME:}
     api-key: ${CLOUDINARY_API_KEY:}
     api-secret: ${CLOUDINARY_API_SECRET:}
-  shipping:
-    free-threshold: 999.00
-    flat-rate: 79.00
+  image-kit:
+    public-key: ${IMAGEKIT_PUBLIC_KEY:}
+    private-key: ${IMAGEKIT_PRIVATE_KEY:}
+    url-endpoint: ${IMAGEKIT_URL_ENDPOINT:}
 
 springdoc:
   api-docs:

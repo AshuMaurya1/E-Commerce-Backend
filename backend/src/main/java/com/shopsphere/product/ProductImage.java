@@ -27,6 +27,9 @@ public class ProductImage {
     @Column(name = "image_url", nullable = false, length = 600)
     private String imageUrl;
 
+    @Column(name = "imagekit_file_id", length = 255)
+    private String imageKitFileId;
+
     @Column(name = "alt_text", length = 200)
     private String altText;
 
@@ -52,6 +55,8 @@ public class ProductImage {
     public void setProduct(Product product) { this.product = product; }
     public String getImageUrl() { return imageUrl; }
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    public String getImageKitFileId() { return imageKitFileId; }
+    public void setImageKitFileId(String imageKitFileId) { this.imageKitFileId = imageKitFileId; }
     public String getAltText() { return altText; }
     public void setAltText(String altText) { this.altText = altText; }
     public boolean isPrimaryImage() { return primaryImage; }

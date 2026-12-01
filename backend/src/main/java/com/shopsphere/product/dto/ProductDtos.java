@@ -21,6 +21,9 @@ public final class ProductDtos {
             @Size(max = 600)
             String imageUrl,
 
+            @Size(max = 255)
+            String imageKitFileId,
+
             @Size(max = 200)
             String altText,
 
@@ -28,11 +31,16 @@ public final class ProductDtos {
 
             @Min(0)
             int sortOrder
-    ) {}
+    ) {
+        public ProductImageRequest(String imageUrl, String altText, boolean primaryImage, int sortOrder) {
+            this(imageUrl, null, altText, primaryImage, sortOrder);
+        }
+    }
 
     public record ProductImageResponse(
             Long id,
             String imageUrl,
+            String imageKitFileId,
             String altText,
             boolean primaryImage,
             int sortOrder
@@ -41,6 +49,7 @@ public final class ProductDtos {
             return new ProductImageResponse(
                     image.getId(),
                     image.getImageUrl(),
+                    image.getImageKitFileId(),
                     image.getAltText(),
                     image.isPrimaryImage(),
                     image.getSortOrder()

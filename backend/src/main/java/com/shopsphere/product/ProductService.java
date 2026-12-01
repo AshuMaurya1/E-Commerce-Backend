@@ -292,6 +292,9 @@ public class ProductService {
     }
 
     private void applyImages(Product product, List<ProductImageRequest> imageRequests) {
+        java.util.Map<String, ProductImage> existingByUrl = product.getImages().stream()
+                .filter(img -> img.getImageUrl() != null)
+                .collect(java.util.stream.Collectors.toMap(ProductImage::getImageUrl, img -> img, (a, b) -> a));
         product.getImages().clear();
         if (imageRequests == null || imageRequests.isEmpty()) {
             return;
@@ -299,9 +302,10 @@ public class ProductService {
         boolean hasPrimary = imageRequests.stream().anyMatch(ProductImageRequest::primaryImage);
         for (int i = 0; i < imageRequests.size(); i++) {
             ProductImageRequest imgReq = imageRequests.get(i);
-            ProductImage img = new ProductImage();
+            ProductImage img = existingByUrl.getOrDefault(imgReq.imageUrl().trim(), new ProductImage());
             img.setProduct(product);
             img.setImageUrl(imgReq.imageUrl().trim());
+            img.setImageKitFileId(imgReq.imageKitFileId());
             img.setAltText(imgReq.altText() == null || imgReq.altText().isBlank()
                     ? product.getName() : imgReq.altText().trim());
             img.setPrimaryImage(hasPrimary ? imgReq.primaryImage() : (i == 0));

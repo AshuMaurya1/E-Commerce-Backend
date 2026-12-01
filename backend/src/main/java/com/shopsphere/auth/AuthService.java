@@ -1,5 +1,17 @@
 package com.shopsphere.auth;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.HexFormat;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.shopsphere.auth.dto.AuthDtos.AuthResponse;
 import com.shopsphere.auth.dto.AuthDtos.LoginRequest;
 import com.shopsphere.auth.dto.AuthDtos.RegisterRequest;
@@ -12,16 +24,6 @@ import com.shopsphere.user.Role;
 import com.shopsphere.user.User;
 import com.shopsphere.user.UserRepository;
 import com.shopsphere.user.dto.UserDtos.UserResponse;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
-import java.time.Instant;
-import java.util.Base64;
-import java.util.HexFormat;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class AuthService {

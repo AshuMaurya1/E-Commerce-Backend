@@ -1,6 +1,7 @@
 package com.shopsphere.auth.dto;
 
 import com.shopsphere.user.dto.UserDtos.UserResponse;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

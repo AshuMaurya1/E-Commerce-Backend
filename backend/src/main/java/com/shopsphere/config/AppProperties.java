@@ -16,6 +16,7 @@ public class AppProperties {
     private Razorpay razorpay = new Razorpay();
     private Payment payment = new Payment();
     private Cloudinary cloudinary = new Cloudinary();
+    private ImageKit imageKit = new ImageKit();
     private Shipping shipping = new Shipping();
 
     public static class Jwt {
@@ -105,6 +106,24 @@ public class AppProperties {
         }
     }
 
+    public static class ImageKit {
+        private String publicKey = "";
+        private String privateKey = "";
+        private String urlEndpoint = "";
+
+        public String getPublicKey() { return publicKey; }
+        public void setPublicKey(String publicKey) { this.publicKey = publicKey; }
+        public String getPrivateKey() { return privateKey; }
+        public void setPrivateKey(String privateKey) { this.privateKey = privateKey; }
+        public String getUrlEndpoint() { return urlEndpoint; }
+        public void setUrlEndpoint(String urlEndpoint) { this.urlEndpoint = urlEndpoint; }
+        public boolean isConfigured() {
+            return publicKey != null && !publicKey.isBlank() && !publicKey.contains("your_public_key")
+                    && privateKey != null && !privateKey.isBlank() && !privateKey.contains("your_private_key")
+                    && urlEndpoint != null && !urlEndpoint.isBlank() && !urlEndpoint.contains("your_url_endpoint");
+        }
+    }
+
     public static class Shipping {
         private BigDecimal freeThreshold = new BigDecimal("999.00");
         private BigDecimal flatRate = new BigDecimal("79.00");
@@ -122,5 +141,6 @@ public class AppProperties {
     public Razorpay getRazorpay() { return razorpay; }
     public Payment getPayment() { return payment; }
     public Cloudinary getCloudinary() { return cloudinary; }
+    public ImageKit getImageKit() { return imageKit; }
     public Shipping getShipping() { return shipping; }
 }

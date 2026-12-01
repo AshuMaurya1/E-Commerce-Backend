@@ -31,13 +31,15 @@ public class UploadService {
     );
 
     private final AppProperties appProperties;
+    private final ImageKitService imageKitService;
     private final RestClient restClient = RestClient.create();
 
-    public UploadService(AppProperties appProperties) {
+    public UploadService(AppProperties appProperties, ImageKitService imageKitService) {
         this.appProperties = appProperties;
+        this.imageKitService = imageKitService;
     }
 
-    public record UploadResult(String url, String storageProvider) {}
+    public record UploadResult(String url, String fileId, String storageProvider) {}
 
     public UploadResult uploadProductImage(MultipartFile file) {
         if (file == null || file.isEmpty()) {
@@ -51,6 +53,10 @@ public class UploadService {
             throw new BadRequestException("Only JPEG, PNG, WEBP, and AVIF images are supported");
         }
 
+        if (imageKitService.isConfigured()) {
+            ImageKitService.UploadResult result = imageKitService.upload(file);
+            return new UploadResult(result.url(), result.fileId(), "imagekit");
+        }
         if (appProperties.getCloudinary().isConfigured()) {
             return uploadToCloudinary(file);
         }
@@ -90,7 +96,7 @@ public class UploadService {
             if (response == null || response.get("secure_url") == null) {
                 throw new BadRequestException("Cloudinary upload did not return an image URL");
             }
-            return new UploadResult(response.get("secure_url").toString(), "cloudinary");
+            return new UploadResult(response.get("secure_url").toString(), null, "cloudinary");
         } catch (IOException e) {
             throw new BadRequestException("Failed to read uploaded image");
         }
@@ -109,7 +115,7 @@ public class UploadService {
             String filename = UUID.randomUUID() + ext;
             Path target = uploadDir.resolve(filename);
             Files.write(target, file.getBytes());
-            return new UploadResult("/uploads/" + filename, "local");
+            return new UploadResult("/uploads/" + filename, null, "local");
         } catch (IOException e) {
             throw new BadRequestException("Failed to store uploaded image");
         }
@@ -123,5 +129,14 @@ public class UploadService {
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("SHA-1 unavailable", e);
         }
+    }
+
+    private String getFileExtension(String contentType) {
+        return switch (contentType.toLowerCase()) {
+            case "image/png" -> ".png";
+            case "image/webp" -> ".webp";
+            case "image/avif" -> ".avif";
+            default -> ".jpg";
+        };
     }
 }
