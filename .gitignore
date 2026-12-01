@@ -1,0 +1,24 @@
+# Build artifacts
+backend/target/
+
+# Local databases
+backend/data/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.local
+*.pem
+*.key
+*.p12
+*.jks
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log

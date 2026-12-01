@@ -43,6 +43,8 @@ app:
   seed:
     admin-email: ${APP_SEED_ADMIN_EMAIL:admin@example.com}
     admin-password: ${APP_SEED_ADMIN_PASSWORD:Ashu@1234}
+    admin-email-2: ${APP_SEED_ADMIN_EMAIL_2:}
+    admin-password-2: ${APP_SEED_ADMIN_PASSWORD_2:}
     # Demo catalog data is opt-in. Production and local databases stay empty
     # until real catalog records are created or imported.
     sample-data: ${APP_SEED_SAMPLE_DATA:false}

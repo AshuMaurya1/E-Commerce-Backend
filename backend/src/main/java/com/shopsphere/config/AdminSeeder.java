@@ -32,8 +32,19 @@ public class AdminSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        String email = appProperties.getSeed().getAdminEmail();
-        String password = appProperties.getSeed().getAdminPassword();
+        synchronizeAdmin(
+                appProperties.getSeed().getAdminEmail(),
+                appProperties.getSeed().getAdminPassword(),
+                "Primary Admin"
+        );
+        synchronizeAdmin(
+                appProperties.getSeed().getAdminEmail2(),
+                appProperties.getSeed().getAdminPassword2(),
+                "Secondary Admin"
+        );
+    }
+
+    private void synchronizeAdmin(String email, String password, String fullName) {
         if (email == null || email.isBlank() || password == null || password.isBlank()) {
             return;
         }
@@ -42,7 +53,7 @@ public class AdminSeeder implements ApplicationRunner {
         User admin = userRepository.findByEmailIgnoreCase(normalized).orElseGet(User::new);
 
         if (admin.getId() == null) {
-            admin.setFullName("Ashu Singh Admin");
+            admin.setFullName(fullName);
         }
         admin.setEmail(normalized);
         admin.setPasswordHash(passwordEncoder.encode(password));

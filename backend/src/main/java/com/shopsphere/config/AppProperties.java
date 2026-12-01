@@ -52,12 +52,18 @@ public class AppProperties {
     public static class Seed {
         private String adminEmail = "admin@example.com";
         private String adminPassword = "Ashu@1234";
+        private String adminEmail2 = "";
+        private String adminPassword2 = "";
         private boolean sampleData = true;
 
         public String getAdminEmail() { return adminEmail; }
         public void setAdminEmail(String adminEmail) { this.adminEmail = adminEmail; }
         public String getAdminPassword() { return adminPassword; }
         public void setAdminPassword(String adminPassword) { this.adminPassword = adminPassword; }
+        public String getAdminEmail2() { return adminEmail2; }
+        public void setAdminEmail2(String adminEmail2) { this.adminEmail2 = adminEmail2; }
+        public String getAdminPassword2() { return adminPassword2; }
+        public void setAdminPassword2(String adminPassword2) { this.adminPassword2 = adminPassword2; }
         public boolean isSampleData() { return sampleData; }
         public void setSampleData(boolean sampleData) { this.sampleData = sampleData; }
     }
