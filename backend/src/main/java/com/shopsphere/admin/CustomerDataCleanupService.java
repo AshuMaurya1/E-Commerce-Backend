@@ -45,10 +45,8 @@ public class CustomerDataCleanupService {
 
         String ids = customerIds.stream().map(String::valueOf).reduce((a, b) -> a + "," + b).orElse("0");
 
-        execute("DELETE FROM newsletter_subscribers WHERE email IN (SELECT email FROM users WHERE id IN (" + ids + "))");
         execute("UPDATE inventory_logs SET order_id = NULL WHERE order_id IN (SELECT id FROM orders WHERE user_id IN (" + ids + "))");
         execute("UPDATE inventory_logs SET actor_user_id = NULL WHERE actor_user_id IN (" + ids + ")");
-        execute("UPDATE order_status_history SET changed_by_user_id = NULL WHERE changed_by_user_id IN (" + ids + ")");
         execute("DELETE FROM order_status_history WHERE order_id IN (SELECT id FROM orders WHERE user_id IN (" + ids + "))");
         execute("DELETE FROM order_items WHERE order_id IN (SELECT id FROM orders WHERE user_id IN (" + ids + "))");
         execute("DELETE FROM payments WHERE order_id IN (SELECT id FROM orders WHERE user_id IN (" + ids + "))");
