@@ -39,15 +39,18 @@ public class AdminDashboardService {
     private final OrderRepository orderRepository;
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
+    private final CustomerDataCleanupService customerDataCleanupService;
 
     public AdminDashboardService(
             OrderRepository orderRepository,
             UserRepository userRepository,
-            ProductRepository productRepository
+            ProductRepository productRepository,
+            CustomerDataCleanupService customerDataCleanupService
     ) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
         this.productRepository = productRepository;
+        this.customerDataCleanupService = customerDataCleanupService;
     }
 
     @Transactional(readOnly = true)
@@ -138,6 +141,11 @@ public class AdminDashboardService {
         return PagedResponse.from(
                 orderRepository.findByUserIdOrderByCreatedAtDesc(customerId, pageable).map(OrderSummaryResponse::from)
         );
+    }
+
+    @Transactional
+    public long deleteAllCustomerData() {
+        return customerDataCleanupService.deleteAllCustomerData();
     }
 
     @Transactional

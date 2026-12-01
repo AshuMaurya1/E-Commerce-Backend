@@ -1,15 +1,11 @@
 package com.shopsphere.admin;
 
-import com.shopsphere.admin.dto.AdminDtos.AdminCustomerResponse;
-import com.shopsphere.admin.dto.AdminDtos.AnalyticsResponse;
-import com.shopsphere.admin.dto.AdminDtos.DashboardResponse;
-import com.shopsphere.common.ApiResponse;
-import com.shopsphere.common.PagedResponse;
-import com.shopsphere.order.dto.OrderDtos.OrderSummaryResponse;
 import java.util.Map;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +13,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.shopsphere.admin.dto.AdminDtos.AdminCustomerResponse;
+import com.shopsphere.admin.dto.AdminDtos.AnalyticsResponse;
+import com.shopsphere.admin.dto.AdminDtos.DashboardResponse;
+import com.shopsphere.common.ApiResponse;
+import com.shopsphere.common.PagedResponse;
+import com.shopsphere.order.dto.OrderDtos.OrderSummaryResponse;
 
 @RestController
 @RequestMapping("/api/v1/admin")
@@ -69,5 +72,11 @@ public class AdminController {
         boolean active = Boolean.TRUE.equals(body.get("active"));
         return ResponseEntity.ok(ApiResponse.ok("Customer status updated",
                 dashboardService.setCustomerActive(id, active)));
+    }
+
+    @DeleteMapping("/customers")
+    public ResponseEntity<ApiResponse<Map<String, Long>>> deleteAllCustomers() {
+        long deleted = dashboardService.deleteAllCustomerData();
+        return ResponseEntity.ok(ApiResponse.ok("Customer data cleared", Map.of("deletedCustomers", deleted)));
     }
 }
