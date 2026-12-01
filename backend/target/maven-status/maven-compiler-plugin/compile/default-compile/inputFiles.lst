@@ -5,6 +5,7 @@ E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopspher
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\address\dto\AddressDtos.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\admin\AdminController.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\admin\AdminDashboardService.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\admin\CustomerDataCleanupService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\admin\dto\AdminDtos.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\auth\AuthController.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\auth\AuthService.java
@@ -81,11 +82,15 @@ E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopspher
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\payment\PaymentService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\payment\PaymentStatus.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\AdminProductController.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\AdminProductImageController.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\AdminUploadController.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\dto\ProductDtos.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\ImageKitService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\Product.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\ProductController.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\ProductImage.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\ProductImageRepository.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\ProductImageService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\ProductRepository.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\ProductService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\product\UploadService.java
