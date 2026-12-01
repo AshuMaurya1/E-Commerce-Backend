@@ -21,6 +21,16 @@ public class CustomerDataCleanupService {
 
     @Transactional
     public long deleteAllCustomerData() {
+        try {
+            return deleteAllCustomerDataInternal();
+        } catch (BadRequestException ex) {
+            throw ex;
+        } catch (RuntimeException ex) {
+            throw new BadRequestException("Customer cleanup failed: " + safeRuntimeMessage(ex));
+        }
+    }
+
+    private long deleteAllCustomerDataInternal() {
         @SuppressWarnings("unchecked")
         List<Long> customerIds = entityManager.createNativeQuery(
                         "SELECT id FROM users WHERE role = 'CUSTOMER'")
@@ -54,14 +64,6 @@ public class CustomerDataCleanupService {
         return customerIds.size();
     }
 
-    private int execute(String sql) {
-        try {
-            return entityManager.createNativeQuery(sql).executeUpdate();
-        } catch (DataAccessException ex) {
-            throw new BadRequestException("Customer cleanup failed: " + safeDatabaseMessage(ex));
-        }
-    }
-
     private String safeDatabaseMessage(DataAccessException ex) {
         String message = ex.getMostSpecificCause().getMessage();
         if (message == null || message.isBlank()) {
@@ -70,5 +72,23 @@ public class CustomerDataCleanupService {
         int period = message.indexOf("\n");
         String singleLine = period >= 0 ? message.substring(0, period) : message;
         return singleLine.length() > 220 ? singleLine.substring(0, 220) : singleLine;
+    }
+
+    private String safeRuntimeMessage(RuntimeException ex) {
+        Throwable cause = ex;
+        if (ex.getCause() != null) cause = ex.getCause();
+        String message = cause.getMessage();
+        if (message == null || message.isBlank()) return "unexpected database error";
+        int newline = message.indexOf("\n");
+        String singleLine = newline >= 0 ? message.substring(0, newline) : message;
+        return singleLine.length() > 220 ? singleLine.substring(0, 220) : singleLine;
+    }
+
+    private int execute(String sql) {
+        try {
+            return entityManager.createNativeQuery(sql).executeUpdate();
+        } catch (DataAccessException ex) {
+            throw new BadRequestException("Customer cleanup failed: " + safeDatabaseMessage(ex));
+        }
     }
 }
