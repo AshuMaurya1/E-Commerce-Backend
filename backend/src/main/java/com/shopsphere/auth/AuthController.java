@@ -1,5 +1,6 @@
 package com.shopsphere.auth;
 
+import java.net.URI;
 import java.time.Duration;
 import java.util.Arrays;
 
@@ -120,10 +121,26 @@ public class AuthController {
         if (origin == null || origin.isBlank()) {
             return;
         }
-        boolean allowed = Arrays.stream(appProperties.getCors().getAllowedOrigins().split(","))
+
+        String normalizedOrigin = origin.trim().replaceAll("/$", "");
+        boolean configuredOrigin = Arrays.stream(appProperties.getCors().getAllowedOrigins().split(","))
                 .map(String::trim)
-                .anyMatch(origin::equalsIgnoreCase);
-        if (!allowed) {
+                .map(value -> value.replaceAll("/$", ""))
+                .anyMatch(normalizedOrigin::equalsIgnoreCase);
+
+        boolean isVercelPreview;
+        try {
+            URI uri = URI.create(normalizedOrigin);
+            String host = uri.getHost();
+            isVercelPreview = "https".equalsIgnoreCase(uri.getScheme())
+                    && host != null
+                    && host.endsWith(".vercel.app")
+                    && host.startsWith("e-commerce-side-");
+        } catch (RuntimeException exception) {
+            isVercelPreview = false;
+        }
+
+        if (!configuredOrigin && !isVercelPreview) {
             throw new ForbiddenException("Invalid request origin");
         }
     }
