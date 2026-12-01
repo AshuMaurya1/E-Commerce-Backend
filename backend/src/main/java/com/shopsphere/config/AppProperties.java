@@ -49,8 +49,8 @@ public class AppProperties {
     }
 
     public static class Seed {
-        private String adminEmail = "admin@shopsphere.local";
-        private String adminPassword = "Admin@12345";
+        private String adminEmail = "admin@example.com";
+        private String adminPassword = "Ashu@1234";
         private boolean sampleData = true;
 
         public String getAdminEmail() { return adminEmail; }

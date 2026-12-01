@@ -31,13 +31,13 @@ app:
     access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
     refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
   cors:
-    allowed-origins: ${FRONTEND_URL:http://localhost:5173,http://localhost:5174}
+    allowed-origins: ${FRONTEND_URL:http://localhost:5173,http://localhost:5174,https://e-commerce-side-three.vercel.app}
   cookie:
     secure: ${COOKIE_SECURE:true}
     same-site: ${COOKIE_SAME_SITE:Strict}
   seed:
-    admin-email: ${APP_SEED_ADMIN_EMAIL:}
-    admin-password: ${APP_SEED_ADMIN_PASSWORD:}
+    admin-email: ${APP_SEED_ADMIN_EMAIL:admin@example.com}
+    admin-password: ${APP_SEED_ADMIN_PASSWORD:Ashu@1234}
     # Demo catalog data is opt-in. Production and local databases stay empty
     # until real catalog records are created or imported.
     sample-data: ${APP_SEED_SAMPLE_DATA:false}
