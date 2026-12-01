@@ -18,6 +18,7 @@ import com.shopsphere.auth.AuthService.AuthTokensResult;
 import com.shopsphere.auth.dto.AuthDtos.AuthResponse;
 import com.shopsphere.auth.dto.AuthDtos.LoginRequest;
 import com.shopsphere.auth.dto.AuthDtos.RegisterRequest;
+import com.shopsphere.auth.dto.AuthDtos.ResetPasswordRequest;
 import com.shopsphere.common.ApiResponse;
 import com.shopsphere.common.exception.ForbiddenException;
 import com.shopsphere.config.AppProperties;
@@ -93,6 +94,14 @@ public class AuthController {
         authService.logout(refreshToken, userId);
         addRefreshCookie(response, "", Duration.ZERO);
         return ResponseEntity.ok(ApiResponse.ok("Logged out successfully", null));
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<ApiResponse<Void>> resetPassword(
+            @Valid @RequestBody ResetPasswordRequest request
+    ) {
+        authService.resetPassword(request);
+        return ResponseEntity.ok(ApiResponse.ok("If the account exists, the password has been reset", null));
     }
 
     private void addRefreshCookie(HttpServletResponse response, String value, Duration maxAge) {

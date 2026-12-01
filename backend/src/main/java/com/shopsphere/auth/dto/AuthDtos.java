@@ -46,4 +46,19 @@ public final class AuthDtos {
             long expiresInMs,
             UserResponse user
     ) {}
+
+    public record ResetPasswordRequest(
+            @NotBlank(message = "Email is required")
+            @Email(message = "Please enter a valid email address")
+            @Size(max = 180)
+            String email,
+
+            @NotBlank(message = "New password is required")
+            @Size(min = 8, max = 100, message = "Password must be at least 8 characters")
+            @Pattern(
+                    regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$",
+                    message = "Password must include uppercase, lowercase, and a number"
+            )
+            String newPassword
+    ) {}
 }

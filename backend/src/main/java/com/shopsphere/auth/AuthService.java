@@ -3,6 +3,7 @@ package com.shopsphere.auth;
 import com.shopsphere.auth.dto.AuthDtos.AuthResponse;
 import com.shopsphere.auth.dto.AuthDtos.LoginRequest;
 import com.shopsphere.auth.dto.AuthDtos.RegisterRequest;
+import com.shopsphere.auth.dto.AuthDtos.ResetPasswordRequest;
 import com.shopsphere.common.exception.ConflictException;
 import com.shopsphere.common.exception.ForbiddenException;
 import com.shopsphere.common.exception.UnauthorizedException;
@@ -123,6 +124,19 @@ public class AuthService {
         if (authenticatedUserId != null) {
             refreshTokenRepository.revokeAllActiveByUserId(authenticatedUserId);
         }
+    }
+
+    @Transactional
+    public void resetPassword(ResetPasswordRequest request) {
+        String normalizedEmail = request.email().trim().toLowerCase();
+        userRepository.findByEmailIgnoreCase(normalizedEmail).ifPresent(user -> {
+            if (!user.isActive()) {
+                throw new com.shopsphere.common.exception.ForbiddenException("Your account has been deactivated. Contact support.");
+            }
+            user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+            refreshTokenRepository.revokeAllActiveByUserId(user.getId());
+            userRepository.save(user);
+        });
     }
 
     private AuthTokensResult issueTokens(User user) {
