@@ -73,10 +73,4 @@ public class AdminController {
         return ResponseEntity.ok(ApiResponse.ok("Customer status updated",
                 dashboardService.setCustomerActive(id, active)));
     }
-
-    @DeleteMapping("/customers")
-    public ResponseEntity<ApiResponse<Map<String, Long>>> deleteAllCustomers() {
-        long deleted = dashboardService.deleteAllCustomerData();
-        return ResponseEntity.ok(ApiResponse.ok("Customer data cleared", Map.of("deletedCustomers", deleted)));
-    }
 }
