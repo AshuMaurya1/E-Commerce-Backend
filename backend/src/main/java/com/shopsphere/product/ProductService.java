@@ -1,5 +1,17 @@
 package com.shopsphere.product;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.shopsphere.category.Category;
 import com.shopsphere.category.CategoryRepository;
 import com.shopsphere.common.PagedResponse;
@@ -15,19 +27,10 @@ import com.shopsphere.product.dto.ProductDtos.ProductDetailResponse;
 import com.shopsphere.product.dto.ProductDtos.ProductImageRequest;
 import com.shopsphere.product.dto.ProductDtos.ProductRequest;
 import com.shopsphere.product.dto.ProductDtos.ProductSummaryResponse;
+
 import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.jpa.domain.Specification;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class ProductService {
@@ -87,7 +90,7 @@ public class ProductService {
             if (category != null && !category.isBlank()) {
                 String trimmed = category.trim();
                 if (trimmed.chars().allMatch(Character::isDigit)) {
-                    predicates.add(cb.equal(root.get("category").get("id"), Long.parseLong(trimmed)));
+                    predicates.add(cb.equal(root.get("category").get("id"), Long.valueOf(trimmed)));
                 } else {
                     predicates.add(cb.equal(root.get("category").get("slug"), trimmed));
                 }
@@ -262,7 +265,7 @@ public class ProductService {
 
     private Product findActiveBySlugOrId(String slugOrId) {
         if (slugOrId.chars().allMatch(Character::isDigit)) {
-            return productRepository.findByIdAndActiveTrue(Long.parseLong(slugOrId))
+            return productRepository.findByIdAndActiveTrue(Long.valueOf(slugOrId))
                     .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
         }
         return productRepository.findBySlugAndActiveTrue(slugOrId)
@@ -283,7 +286,12 @@ public class ProductService {
         product.setDescription(request.description().trim());
         product.setPrice(request.price());
         product.setDiscountPrice(request.discountPrice());
-        product.setLowStockThreshold(request.lowStockThreshold() != null ? request.lowStockThreshold() : 5);
+        Integer requestedThreshold = request.lowStockThreshold();
+        int lowStockThreshold = 5;
+        if (requestedThreshold != null) {
+            lowStockThreshold = requestedThreshold;
+        }
+        product.setLowStockThreshold(lowStockThreshold);
         product.setFeatured(request.featured());
         product.setTrending(request.trending());
         if (request.active() != null) {

@@ -1,5 +1,12 @@
 package com.shopsphere.category;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.shopsphere.category.dto.CategoryDtos.CategoryRequest;
 import com.shopsphere.category.dto.CategoryDtos.CategoryResponse;
 import com.shopsphere.common.SlugUtils;
@@ -7,11 +14,6 @@ import com.shopsphere.common.exception.BadRequestException;
 import com.shopsphere.common.exception.ConflictException;
 import com.shopsphere.common.exception.ResourceNotFoundException;
 import com.shopsphere.product.ProductRepository;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class CategoryService {
@@ -104,9 +106,15 @@ public class CategoryService {
                 ? null : request.description().trim());
         category.setImageUrl(request.imageUrl() == null || request.imageUrl().isBlank()
                 ? null : request.imageUrl().trim());
-        category.setDisplayOrder(request.displayOrder() != null ? request.displayOrder() : 0);
-        if (request.active() != null) {
-            category.setActive(request.active());
+        Integer requestedDisplayOrder = request.displayOrder();
+        int displayOrder = 0;
+        if (requestedDisplayOrder != null) {
+            displayOrder = requestedDisplayOrder;
+        }
+        category.setDisplayOrder(displayOrder);
+        Boolean requestedActive = request.active();
+        if (requestedActive != null) {
+            category.setActive(requestedActive);
         }
         if (request.parentId() != null) {
             if (category.getId() != null && category.getId().equals(request.parentId())) {

@@ -9,15 +9,15 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "app")
 public class AppProperties {
 
-    private Jwt jwt = new Jwt();
-    private Cors cors = new Cors();
-    private Cookie cookie = new Cookie();
-    private Seed seed = new Seed();
-    private Razorpay razorpay = new Razorpay();
-    private Payment payment = new Payment();
-    private Cloudinary cloudinary = new Cloudinary();
-    private ImageKit imageKit = new ImageKit();
-    private Shipping shipping = new Shipping();
+    private final Jwt jwt = new Jwt();
+    private final Cors cors = new Cors();
+    private final Cookie cookie = new Cookie();
+    private final Seed seed = new Seed();
+    private final Razorpay razorpay = new Razorpay();
+    private final Payment payment = new Payment();
+    private final Cloudinary cloudinary = new Cloudinary();
+    private final ImageKit imageKit = new ImageKit();
+    private final Shipping shipping = new Shipping();
 
     public static class Jwt {
         private String secret;

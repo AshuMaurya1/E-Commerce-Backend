@@ -1,7 +1,5 @@
 package com.shopsphere.product;
 
-import com.shopsphere.common.exception.BadRequestException;
-import com.shopsphere.config.AppProperties;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -14,6 +12,7 @@ import java.util.HexFormat;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -21,6 +20,9 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.shopsphere.common.exception.BadRequestException;
+import com.shopsphere.config.AppProperties;
 
 @Service
 public class UploadService {
@@ -129,14 +131,5 @@ public class UploadService {
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("SHA-1 unavailable", e);
         }
-    }
-
-    private String getFileExtension(String contentType) {
-        return switch (contentType.toLowerCase()) {
-            case "image/png" -> ".png";
-            case "image/webp" -> ".webp";
-            case "image/avif" -> ".avif";
-            default -> ".jpg";
-        };
     }
 }
