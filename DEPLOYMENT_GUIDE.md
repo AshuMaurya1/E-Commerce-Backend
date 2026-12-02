@@ -24,7 +24,7 @@ After the backend has initialized the PostgreSQL schema on Render, run `H2ToPost
 ## 3. Frontend Deployment (Vercel)
 
 1. Push `F_Commers_Side` to GitHub (or deploy via Vercel CLI).
-2. Ensure `VITE_API_URL` points to `https://<your-render-service>.onrender.com/api/v1`.
+2. Ensure `VITE_API_URL` points to `https://<your-render-service>.onrender.com` (for example `https://e-commerce-backend-b3qf.onrender.com`) in Vercel Environment Variables, then trigger a redeploy.
 3. Verify routes:
    - `/` & `/register` → Public Customer storefront & signup (always `CUSTOMER`)
    - `/login` → Role-aware redirect (`SUPERADMIN` → `/superadmin`, `ADMIN` → `/admin`, `CUSTOMER` → `/`)
