@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: com.shopsphere.cart.CartAndCouponTest
 -------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.232 s -- in com.shopsphere.cart.CartAndCouponTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.973 s -- in com.shopsphere.cart.CartAndCouponTest

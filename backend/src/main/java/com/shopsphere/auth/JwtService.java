@@ -44,6 +44,7 @@ public class JwtService {
                 .claim("uid", user.getId())
                 .claim("role", user.getRole().name())
                 .claim("name", user.getFullName())
+                .claim("tv", user.getTokenVersion())
                 .issuedAt(now)
                 .expiration(expiry)
                 .signWith(signingKey)

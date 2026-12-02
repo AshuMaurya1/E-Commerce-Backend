@@ -20,6 +20,7 @@ import com.shopsphere.common.exception.ConflictException;
 import com.shopsphere.common.exception.ForbiddenException;
 import com.shopsphere.common.exception.UnauthorizedException;
 import com.shopsphere.config.AppProperties;
+import com.shopsphere.user.AccountStatus;
 import com.shopsphere.user.Role;
 import com.shopsphere.user.User;
 import com.shopsphere.user.UserRepository;
@@ -63,9 +64,9 @@ public class AuthService {
         user.setEmail(normalizedEmail);
         user.setPasswordHash(passwordEncoder.encode(request.password()));
         user.setPhone(request.phone() == null || request.phone().isBlank() ? null : request.phone().trim());
-        // Public registration always assigns CUSTOMER role
+        // Public registration always assigns CUSTOMER role and ACTIVE status
         user.setRole(Role.CUSTOMER);
-        user.setActive(true);
+        user.setStatus(AccountStatus.ACTIVE);
 
         User saved = userRepository.save(user);
         return issueTokens(saved);
@@ -81,9 +82,7 @@ public class AuthService {
             throw new UnauthorizedException("Invalid email or password");
         }
 
-        if (!user.isActive()) {
-            throw new ForbiddenException("Your account has been deactivated. Contact support.");
-        }
+        validateAccountActive(user);
 
         return issueTokens(user);
     }
@@ -103,9 +102,7 @@ public class AuthService {
         }
 
         User user = stored.getUser();
-        if (!user.isActive()) {
-            throw new ForbiddenException("Your account has been deactivated");
-        }
+        validateAccountActive(user);
 
         // Rotate refresh token: revoke the used token before issuing a new one
         stored.setRevoked(true);
@@ -132,13 +129,21 @@ public class AuthService {
     public void resetPassword(ResetPasswordRequest request) {
         String normalizedEmail = request.email().trim().toLowerCase();
         userRepository.findByEmailIgnoreCase(normalizedEmail).ifPresent(user -> {
-            if (!user.isActive()) {
-                throw new com.shopsphere.common.exception.ForbiddenException("Your account has been deactivated. Contact support.");
-            }
+            validateAccountActive(user);
             user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
+            user.incrementTokenVersion();
             refreshTokenRepository.revokeAllActiveByUserId(user.getId());
             userRepository.save(user);
         });
+    }
+
+    private void validateAccountActive(User user) {
+        if (user.getStatus() == AccountStatus.SUSPENDED) {
+            throw new ForbiddenException("Your account has been suspended. Contact support.");
+        }
+        if (user.getStatus() == AccountStatus.INACTIVE || !user.isActive()) {
+            throw new ForbiddenException("Your account is inactive or deactivated. Contact support.");
+        }
     }
 
     private AuthTokensResult issueTokens(User user) {

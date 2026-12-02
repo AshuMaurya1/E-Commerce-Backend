@@ -1,5 +1,6 @@
 package com.shopsphere.user.dto;
 
+import com.shopsphere.user.AccountStatus;
 import com.shopsphere.user.Role;
 import com.shopsphere.user.User;
 import jakarta.validation.constraints.NotBlank;
@@ -18,6 +19,7 @@ public final class UserDtos {
             String phone,
             Role role,
             boolean active,
+            AccountStatus status,
             Instant createdAt
     ) {
         public static UserResponse from(User user) {
@@ -28,6 +30,7 @@ public final class UserDtos {
                     user.getPhone(),
                     user.getRole(),
                     user.isActive(),
+                    user.getStatus(),
                     user.getCreatedAt()
             );
         }

@@ -7,6 +7,10 @@ E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopspher
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\admin\AdminDashboardService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\admin\CustomerDataCleanupService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\admin\dto\AdminDtos.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\audit\AuditLog.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\audit\AuditLogRepository.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\audit\AuditLogService.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\audit\AuditOutcome.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\auth\AuthController.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\auth\AuthService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\auth\CustomUserDetailsService.java
@@ -46,6 +50,7 @@ E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopspher
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\config\MongoConfig.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\config\OpenApiConfig.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\config\SecurityConfig.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\config\SuperAdminBootstrap.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\config\WebConfig.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\config\WebMvcConfig.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\controller\DashboardController.java
@@ -62,6 +67,7 @@ E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopspher
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\inventory\InventoryLog.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\inventory\InventoryLogRepository.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\inventory\InventoryService.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\migration\H2ToPostgresMigrator.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\newsletter\NewsletterController.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\newsletter\NewsletterSubscriber.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\order\AdminOrderController.java
@@ -101,6 +107,10 @@ E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopspher
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\review\ReviewService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\service\DashboardService.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\ShopSphereApplication.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\superadmin\dto\SuperAdminDtos.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\superadmin\SuperAdminController.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\superadmin\SuperAdminService.java
+E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\user\AccountStatus.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\user\dto\UserDtos.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\user\Role.java
 E:\E-Commerce Side Ashu's\E_Commerce_Backend\backend\src\main\java\com\shopsphere\user\User.java

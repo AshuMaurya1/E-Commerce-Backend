@@ -4,16 +4,19 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.shopsphere.user.AccountStatus;
 import com.shopsphere.user.Role;
 import com.shopsphere.user.User;
 import com.shopsphere.user.UserRepository;
 
 @Component
+@Profile("!prod")
 @Order(1)
 public class AdminSeeder implements ApplicationRunner {
 
@@ -58,7 +61,7 @@ public class AdminSeeder implements ApplicationRunner {
         admin.setEmail(normalized);
         admin.setPasswordHash(passwordEncoder.encode(password));
         admin.setRole(Role.ADMIN);
-        admin.setActive(true);
+        admin.setStatus(AccountStatus.ACTIVE);
         userRepository.save(admin);
 
         log.info("Synchronized controlled administrator account: {}", normalized);

@@ -1,5 +1,6 @@
 package com.shopsphere.auth;
 
+import com.shopsphere.user.AccountStatus;
 import com.shopsphere.user.Role;
 import com.shopsphere.user.User;
 import java.util.Collection;
@@ -16,6 +17,8 @@ public class UserPrincipal implements UserDetails {
     private final String passwordHash;
     private final Role role;
     private final boolean active;
+    private final AccountStatus status;
+    private final long tokenVersion;
 
     public UserPrincipal(User user) {
         this.id = user.getId();
@@ -24,6 +27,8 @@ public class UserPrincipal implements UserDetails {
         this.passwordHash = user.getPasswordHash();
         this.role = user.getRole();
         this.active = user.isActive();
+        this.status = user.getStatus();
+        this.tokenVersion = user.getTokenVersion();
     }
 
     public Long getId() { return id; }
@@ -31,6 +36,8 @@ public class UserPrincipal implements UserDetails {
     public String getEmail() { return email; }
     public Role getRole() { return role; }
     public boolean isActive() { return active; }
+    public AccountStatus getStatus() { return status; }
+    public long getTokenVersion() { return tokenVersion; }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -54,7 +61,7 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public boolean isAccountNonLocked() {
-        return active;
+        return status == AccountStatus.ACTIVE && active;
     }
 
     @Override
@@ -64,6 +71,6 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return active;
+        return status == AccountStatus.ACTIVE && active;
     }
 }

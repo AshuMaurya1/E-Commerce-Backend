@@ -1,8 +1,10 @@
 # Build artifacts
 backend/target/
 
-# Local databases
+# Local databases and backups
 backend/data/
+data/
+backups/
 
 # Environment and secrets
 .env

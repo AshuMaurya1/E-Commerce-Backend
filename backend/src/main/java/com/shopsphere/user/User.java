@@ -37,6 +37,13 @@ public class User extends BaseEntity {
     @Column(nullable = false)
     private boolean active = true;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private AccountStatus status = AccountStatus.ACTIVE;
+
+    @Column(name = "token_version", nullable = false)
+    private long tokenVersion = 0L;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getFullName() { return fullName; }
@@ -49,6 +56,34 @@ public class User extends BaseEntity {
     public void setPhone(String phone) { this.phone = phone; }
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
+
+    public boolean isActive() {
+        return active && status == AccountStatus.ACTIVE;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+        this.status = active ? AccountStatus.ACTIVE : AccountStatus.INACTIVE;
+    }
+
+    public AccountStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(AccountStatus status) {
+        this.status = status != null ? status : AccountStatus.ACTIVE;
+        this.active = (this.status == AccountStatus.ACTIVE);
+    }
+
+    public long getTokenVersion() {
+        return tokenVersion;
+    }
+
+    public void setTokenVersion(long tokenVersion) {
+        this.tokenVersion = tokenVersion;
+    }
+
+    public void incrementTokenVersion() {
+        this.tokenVersion = this.tokenVersion + 1;
+    }
 }

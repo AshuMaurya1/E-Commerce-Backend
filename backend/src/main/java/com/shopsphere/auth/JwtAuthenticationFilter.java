@@ -1,5 +1,6 @@
 package com.shopsphere.auth;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -46,10 +47,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         try {
-            String email = jwtService.extractEmail(token);
+            Claims claims = jwtService.parseClaims(token);
+            String email = claims.getSubject();
+            Number tokenVersionClaim = claims.get("tv", Number.class);
             if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-                if (userDetails.isEnabled() && userDetails.isAccountNonLocked()) {
+                boolean versionMatches = true;
+                if (userDetails instanceof UserPrincipal principal) {
+                    long expectedVersion = principal.getTokenVersion();
+                    long actualVersion = tokenVersionClaim != null ? tokenVersionClaim.longValue() : -1L;
+                    versionMatches = (actualVersion == expectedVersion);
+                }
+                if (versionMatches && userDetails.isEnabled() && userDetails.isAccountNonLocked()) {
                     UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                             userDetails,
                             null,

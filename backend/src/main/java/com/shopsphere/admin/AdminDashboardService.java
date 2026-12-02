@@ -144,10 +144,13 @@ public class AdminDashboardService {
     public AdminCustomerResponse setCustomerActive(Long customerId, boolean active) {
         User user = userRepository.findById(customerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Customer not found"));
-        if (user.getRole() == Role.ADMIN) {
+        if (user.getRole() != Role.CUSTOMER) {
             throw new BadRequestException("Cannot modify administrator status via customer endpoint");
         }
         user.setActive(active);
+        if (!active) {
+            user.incrementTokenVersion();
+        }
         User saved = userRepository.save(user);
         long orderCount = orderRepository.findByUserIdOrderByCreatedAtDesc(saved.getId(), PageRequest.of(0, 1))
                 .getTotalElements();
