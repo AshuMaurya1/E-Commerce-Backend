@@ -69,6 +69,26 @@ class AuthControllerTest {
     }
 
     @Test
+    void registeredCustomerCanLoginAndReceivesRefreshCookie() throws Exception {
+        RegisterRequest registration = new RegisterRequest(
+                "Login User", "login.success@shopsphere.local", "Password123", null);
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(registration)))
+                .andExpect(status().isCreated());
+
+        LoginRequest login = new LoginRequest("login.success@shopsphere.local", "Password123");
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(login)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data.accessToken").isNotEmpty())
+                .andExpect(jsonPath("$.data.user.role").value("CUSTOMER"))
+                .andExpect(header().string(HttpHeaders.SET_COOKIE, containsString("HttpOnly")));
+    }
+
+    @Test
     void customerCannotAccessAdminEndpointsAndCanRefreshAndLogout() throws Exception {
         RegisterRequest req = new RegisterRequest(
                 "Priya Nair",

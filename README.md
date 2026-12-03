@@ -1,18 +1,24 @@
-# E-Commerce-Backend
+# ShopSphere Backend
 
-## Deploy the backend to Render
+Render hosts the Spring Boot API. The `dev` profile stores local data in file-based H2; the `prod` profile connects to Neon PostgreSQL. Flyway owns production schema changes and Hibernate validates the schema at startup.
 
-This repository includes a Render Blueprint at [`render.yaml`](render.yaml). The service builds the Docker image from `backend/` and uses the `prod` Spring profile. Production requires an external MySQL-compatible database; the app does not create a database for you.
+## Local development
 
-1. Push this repository to GitHub.
-2. In Render, choose **New + -> Blueprint**, connect the repository, and apply the `render.yaml` configuration.
-3. In the `shopsphere-backend` service's environment settings, fill in the values marked as secret/manual in the Blueprint:
-   - `DB_HOST`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`: use your MySQL/TiDB provider's connection details. `DB_PORT` defaults to `4000` for TiDB Cloud; change it if your provider uses another port. The production profile requires TLS with certificate verification.
-   - `FRONTEND_URL`: the full public origin of your frontend, such as `https://shop.example.com` (no trailing slash).
-   - `APP_SEED_ADMIN_EMAIL` and `APP_SEED_ADMIN_PASSWORD`: optional credentials for creating the initial admin account. Set both or leave both blank.
-   - Razorpay and Cloudinary values: configure these if you use those integrations; otherwise leave them blank.
-4. Deploy. Render supplies `PORT`; the backend listens on it. Check `/actuator/health` on the service URL after deploy.
+From `backend/`:
 
-The Blueprint generates `JWT_SECRET` and keeps payment simulation and sample catalog seeding disabled. Keep database credentials and integration secrets in Render's environment settings, not in source control. Database migrations run on startup, so make sure the configured database is reachable from Render and take a backup before deploying schema changes to an existing production database.
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-API documentation is available at `/swagger-ui.html` on the deployed service.
+The default profile is `dev`, using `./data/shopsphere_dev.mv.db`. Demo catalog seeding is enabled for local development and can be disabled with `APP_SEED_SAMPLE_DATA=false`.
+
+## Production deployment
+
+1. Create the Neon project/database and keep its connection credentials private.
+2. Deploy this repository to Render from `render.yaml`.
+3. Set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` in the Render service environment. Use Neon’s PostgreSQL connection URL with `sslmode=require`; a pooled URL is preferred for the web service.
+4. Set `SPRING_PROFILES_ACTIVE=prod`, `DB_TLS=true`, and the existing app secrets such as `JWT_SECRET`, `FRONTEND_URL`, and payment/image provider keys.
+5. Deploy and confirm Flyway applies PostgreSQL V1, V3, and V4, Hibernate validation succeeds, and `/actuator/health` reports `UP`.
+6. Back up local H2, run the migrator in dry-run mode, review its report, then rerun with `--apply`. Full steps and verification queries are in [RENDER_DATABASE_SETUP.md](RENDER_DATABASE_SETUP.md).
+
+Never rely on Hibernate `ddl-auto=update` to move data. Schema migrations and data imports are separate operations. Do not commit `.env`, local database files, or backups.

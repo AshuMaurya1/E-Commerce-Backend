@@ -1,9 +1,3 @@
-databases:
-  - name: shopsphere-db
-    databaseName: shopsphere_db
-    user: shopsphere_user
-    plan: free
-
 services:
   - type: web
     name: shopsphere-backend
@@ -15,10 +9,12 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
-      - key: DATABASE_URL
-        fromDatabase:
-          name: shopsphere-db
-          property: connectionString
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
       - key: DB_TLS
         value: "true"
       - key: APP_PAYMENT_SIMULATION_ENABLED

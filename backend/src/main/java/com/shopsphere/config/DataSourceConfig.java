@@ -13,15 +13,15 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 
 /**
- * Explicit DataSource configuration for Render PostgreSQL in production.
- * Supports Render's DATABASE_URL (postgres://, postgresql://, or jdbc:postgresql://)
- * as well as separate DB_HOST / DB_PORT / DB_NAME / DB_USERNAME / DB_PASSWORD variables.
+ * Explicit pooled DataSource configuration for production PostgreSQL providers
+ * such as Neon. Supports DB_URL/DATABASE_URL connection strings as well as
+ * discrete DB_HOST / DB_PORT / DB_NAME / DB_USERNAME / DB_PASSWORD variables.
  */
 @Configuration
 @Profile("prod")
 public class DataSourceConfig {
 
-    @Value("${DATABASE_URL:}")
+    @Value("${DB_URL:${DATABASE_URL:}}")
     private String databaseUrl;
 
     @Value("${DB_HOST:}")
@@ -41,6 +41,15 @@ public class DataSourceConfig {
 
     @Value("${DB_TLS:true}")
     private boolean dbTls;
+
+    @Value("${DB_POOL_MAX_SIZE:5}")
+    private int maxPoolSize;
+
+    @Value("${DB_POOL_MIN_IDLE:1}")
+    private int minIdle;
+
+    @Value("${DB_POOL_CONNECTION_TIMEOUT_MS:30000}")
+    private long connectionTimeoutMs;
 
     public record ParsedJdbcConfig(String jdbcUrl, String username, String password) {}
 
@@ -97,7 +106,7 @@ public class DataSourceConfig {
         }
 
         if (dbHost == null || dbHost.isBlank()) {
-            throw new IllegalStateException("Either DATABASE_URL or DB_HOST must be configured in prod profile");
+            throw new IllegalStateException("Set DB_URL (or DATABASE_URL) or DB_HOST in the prod profile.");
         }
         int effectivePort = dbPort > 0 ? dbPort : 5432;
         String baseJdbc = String.format("jdbc:postgresql://%s:%d/%s", dbHost.trim(), effectivePort, dbName.trim());
@@ -131,9 +140,9 @@ public class DataSourceConfig {
             config.setPassword(resolved.password());
         }
         config.setDriverClassName("org.postgresql.Driver");
-        config.setMaximumPoolSize(5);
-        config.setMinimumIdle(1);
-        config.setConnectionTimeout(30_000);
+        config.setMaximumPoolSize(Math.max(1, maxPoolSize));
+        config.setMinimumIdle(Math.max(0, Math.min(minIdle, maxPoolSize)));
+        config.setConnectionTimeout(Math.max(1_000, connectionTimeoutMs));
         return new HikariDataSource(config);
     }
 }
