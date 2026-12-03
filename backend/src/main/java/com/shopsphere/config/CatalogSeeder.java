@@ -50,23 +50,23 @@ public class CatalogSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        if (!appProperties.getSeed().isSampleData() || categoryRepository.count() > 0) {
+        if (!appProperties.getSeed().isSampleData()) {
             return;
         }
 
-        Category audio = createCategory("Audio & Tech", "audio-tech",
+        Category audio = getOrCreateCategory("Audio & Tech", "audio-tech",
                 "Everyday wireless audio, desk gear, and portable chargers.",
                 "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80", 1);
-        Category home = createCategory("Home & Living", "home-living",
+        Category home = getOrCreateCategory("Home & Living", "home-living",
                 "Thoughtful lighting, ceramics, and textiles for calm interiors.",
                 "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=80", 2);
-        Category apparel = createCategory("Apparel", "apparel",
+        Category apparel = getOrCreateCategory("Apparel", "apparel",
                 "Breathable staples crafted from natural cotton and merino fibers.",
                 "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80", 3);
-        Category carry = createCategory("Carry & Travel", "carry-travel",
+        Category carry = getOrCreateCategory("Carry & Travel", "carry-travel",
                 "Weather-resistant packs, sleeves, and insulated drinkware.",
                 "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80", 4);
-        Category kitchen = createCategory("Kitchen & Coffee", "kitchen-coffee",
+        Category kitchen = getOrCreateCategory("Kitchen & Coffee", "kitchen-coffee",
                 "Precision pour-over kettles, grinders, and cookware.",
                 "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80", 5);
 
@@ -173,7 +173,7 @@ public class CatalogSeeder implements ApplicationRunner {
                 ));
 
         seedCoupons();
-        log.info("Seeded sample catalog with 5 categories and 12 products");
+        log.info("Ensured sample catalog categories and products are present");
     }
 
     private void seedCoupons() {
@@ -202,6 +202,11 @@ public class CatalogSeeder implements ApplicationRunner {
         couponRepository.save(flat);
     }
 
+    private Category getOrCreateCategory(String name, String slug, String description, String imageUrl, int order) {
+        return categoryRepository.findBySlug(slug)
+                .orElseGet(() -> createCategory(name, slug, description, imageUrl, order));
+    }
+
     private Category createCategory(String name, String slug, String description, String imageUrl, int order) {
         Category c = new Category();
         c.setName(name);
@@ -228,6 +233,10 @@ public class CatalogSeeder implements ApplicationRunner {
             boolean trending,
             List<String> imageUrls
     ) {
+        if (productRepository.existsBySlug(slug) || productRepository.existsBySkuIgnoreCase(sku)) {
+            return;
+        }
+
         Product p = new Product();
         p.setCategory(category);
         p.setName(name);

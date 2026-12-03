@@ -1299,3 +1299,31 @@ Caused by: org.h2.mvstore.MVStoreException: The file is locked: E:/E-Commerce Si
 	at org.h2.mvstore.SingleFileStore.open(SingleFileStore.java:81)
 	at org.h2.mvstore.MVStore.<init>(MVStore.java:286)
 	... 130 more
+2026-12-03 02:03:21.670108+05:30 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: IO Exception: "java.nio.file.AccessDeniedException: \\shopsphere_live_20261203.zip"; "\\shopsphere_live_20261203.zip"; SQL statement:
+BACKUP TO '\shopsphere_live_20261203.zip' [90031-232]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.message.DbException.convertIOException(DbException.java:454)
+	at org.h2.command.dml.BackupCommand.backupTo(BackupCommand.java:78)
+	at org.h2.command.dml.BackupCommand.update(BackupCommand.java:45)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:139)
+	at org.h2.command.Command.executeUpdate(Command.java:304)
+	at org.h2.command.Command.executeUpdate(Command.java:248)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.tools.Shell.execute(Shell.java:474)
+	at org.h2.tools.Shell.runTool(Shell.java:158)
+	at org.h2.tools.Shell.main(Shell.java:80)
+Caused by: java.nio.file.AccessDeniedException: \shopsphere_live_20261203.zip
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:89)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:104)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:109)
+	at java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:231)
+	at java.base/java.nio.file.spi.FileSystemProvider.newOutputStream(FileSystemProvider.java:426)
+	at java.base/java.nio.file.Files.newOutputStream(Files.java:215)
+	at org.h2.store.fs.disk.FilePathDisk.newOutputStream(FilePathDisk.java:411)
+	at org.h2.store.fs.FileUtils.newOutputStream(FileUtils.java:306)
+	at org.h2.command.dml.BackupCommand.backupTo(BackupCommand.java:59)
+	... 9 more
