@@ -45,7 +45,7 @@ public class DataSourceConfig {
     @Value("${DB_POOL_MAX_SIZE:5}")
     private int maxPoolSize;
 
-    @Value("${DB_POOL_MIN_IDLE:1}")
+    @Value("${DB_POOL_MIN_IDLE:0}")
     private int minIdle;
 
     @Value("${DB_POOL_CONNECTION_TIMEOUT_MS:30000}")
