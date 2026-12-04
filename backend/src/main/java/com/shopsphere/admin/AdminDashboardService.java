@@ -23,7 +23,6 @@ import com.shopsphere.admin.dto.AdminDtos.DashboardResponse;
 import com.shopsphere.common.PagedResponse;
 import com.shopsphere.common.exception.BadRequestException;
 import com.shopsphere.common.exception.ResourceNotFoundException;
-import com.shopsphere.order.Order;
 import com.shopsphere.order.OrderRepository;
 import com.shopsphere.order.OrderStatus;
 import com.shopsphere.order.dto.OrderDtos.OrderSummaryResponse;
@@ -66,7 +65,7 @@ public class AdminDashboardService {
                 .map(OrderSummaryResponse::from)
                 .toList();
 
-        List<ProductSummaryResponse> topSelling = productRepository.findAll(
+        List<ProductSummaryResponse> topSelling = productRepository.findByActiveTrue(
                         PageRequest.of(0, 5, Sort.by(Sort.Direction.DESC, "soldCount", "reviewCount")))
                 .stream()
                 .map(ProductSummaryResponse::from)
@@ -100,14 +99,15 @@ public class AdminDashboardService {
         List<DailySalesPoint> trend = buildDailySales(clampedDays);
 
         Map<String, Long> byStatus = new LinkedHashMap<>();
-        for (OrderStatus status : OrderStatus.values()) {
-            long c = orderRepository.countByStatusIn(List.of(status));
-            if (c > 0) {
-                byStatus.put(status.name(), c);
+        for (Object[] row : orderRepository.countGroupedByStatus()) {
+            OrderStatus status = (OrderStatus) row[0];
+            long count = ((Number) row[1]).longValue();
+            if (status != null && count > 0) {
+                byStatus.put(status.name(), count);
             }
         }
 
-        List<ProductSummaryResponse> topProducts = productRepository.findAll(
+        List<ProductSummaryResponse> topProducts = productRepository.findByActiveTrue(
                         PageRequest.of(0, 8, Sort.by(Sort.Direction.DESC, "soldCount")))
                 .stream()
                 .map(ProductSummaryResponse::from)
@@ -119,13 +119,20 @@ public class AdminDashboardService {
     @Transactional(readOnly = true)
     public PagedResponse<AdminCustomerResponse> listCustomers(String search, Pageable pageable) {
         Page<User> users = userRepository.searchByRole(Role.CUSTOMER, search, pageable);
+        List<Long> userIds = users.getContent().stream().map(User::getId).toList();
+        Map<Long, Long> orderCounts = new LinkedHashMap<>();
+        if (!userIds.isEmpty()) {
+            for (Object[] row : orderRepository.countOrdersByUserIds(userIds)) {
+                orderCounts.put((Long) row[0], ((Number) row[1]).longValue());
+            }
+        }
         return PagedResponse.from(users.map(u -> new AdminCustomerResponse(
                 u.getId(),
                 u.getFullName(),
                 u.getEmail(),
                 u.getPhone(),
                 u.isActive(),
-                orderRepository.findByUserIdOrderByCreatedAtDesc(u.getId(), PageRequest.of(0, 1)).getTotalElements(),
+                orderCounts.getOrDefault(u.getId(), 0L),
                 u.getCreatedAt()
         )));
     }
@@ -173,11 +180,13 @@ public class AdminDashboardService {
             countByDate.put(d, 0L);
         }
 
-        List<Order> orders = orderRepository.findOrdersSince(since);
-        for (Order o : orders) {
-            LocalDate d = o.getCreatedAt().atZone(ZoneOffset.UTC).toLocalDate();
-            if (revenueByDate.containsKey(d)) {
-                revenueByDate.put(d, revenueByDate.get(d).add(o.getTotalAmount()));
+        List<Object[]> orderTotals = orderRepository.findOrderTotalsSince(since);
+        for (Object[] row : orderTotals) {
+            Instant createdAt = (Instant) row[0];
+            BigDecimal totalAmount = (BigDecimal) row[1];
+            LocalDate d = createdAt.atZone(ZoneOffset.UTC).toLocalDate();
+            if (revenueByDate.containsKey(d) && totalAmount != null) {
+                revenueByDate.put(d, revenueByDate.get(d).add(totalAmount));
                 countByDate.put(d, countByDate.get(d) + 1);
             }
         }

@@ -41,6 +41,10 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
     @Query("SELECT COUNT(p) FROM Product p WHERE p.active = true AND p.stockQuantity <= p.lowStockThreshold")
     long countLowStockProducts();
 
+    @EntityGraph(attributePaths = {"category"})
+    Page<Product> findByActiveTrue(Pageable pageable);
+
+    @EntityGraph(attributePaths = {"category"})
     @Query("""
             SELECT p FROM Product p
             WHERE p.active = true AND p.stockQuantity <= p.lowStockThreshold

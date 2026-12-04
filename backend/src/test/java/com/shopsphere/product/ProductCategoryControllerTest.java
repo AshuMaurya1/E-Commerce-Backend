@@ -1,7 +1,10 @@
 package com.shopsphere.product;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -12,6 +15,7 @@ import com.shopsphere.inventory.dto.InventoryDtos.AdjustInventoryRequest;
 import com.shopsphere.product.dto.ProductDtos.ProductImageRequest;
 import com.shopsphere.product.dto.ProductDtos.ProductRequest;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +23,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -128,5 +133,41 @@ class ProductCategoryControllerTest {
                         .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.items.length()").value(2));
+    }
+
+    @Test
+    void publicCatalogResponsesUsePublicCacheWhileAdminEndpointsStayUncached() throws Exception {
+        String adminToken = loginAsAdmin();
+
+        mockMvc.perform(get("/api/v1/categories"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, containsString("max-age=30")))
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, containsString("public")));
+
+        mockMvc.perform(get("/api/v1/products"))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, containsString("max-age=30")))
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, containsString("public")));
+
+        mockMvc.perform(get("/api/v1/admin/dashboard")
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, containsString("no-store")));
+    }
+
+    @Test
+    void uploadRejectsSpoofedImageSignature() throws Exception {
+        String adminToken = loginAsAdmin();
+        MockMultipartFile spoofed = new MockMultipartFile(
+                "file",
+                "fake.png",
+                "image/png",
+                "not-a-valid-png-payload".getBytes(StandardCharsets.UTF_8)
+        );
+
+        mockMvc.perform(multipart("/api/v1/admin/uploads/image")
+                        .file(spoofed)
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + adminToken))
+                .andExpect(status().isBadRequest());
     }
 }

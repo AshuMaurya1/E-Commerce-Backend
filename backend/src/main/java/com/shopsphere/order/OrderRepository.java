@@ -23,7 +23,11 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @EntityGraph(attributePaths = {"user"})
     Optional<Order> findByIdAndUserId(Long id, Long userId);
 
+    @EntityGraph(attributePaths = {"user"})
     Page<Order> findByUserIdOrderByCreatedAtDesc(Long userId, Pageable pageable);
+
+    @Query("SELECT o.user.id, COUNT(o) FROM Order o WHERE o.user.id IN :userIds GROUP BY o.user.id")
+    List<Object[]> countOrdersByUserIds(@Param("userIds") Collection<Long> userIds);
 
     @Query(
             value = """
@@ -54,6 +58,9 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     long countByStatusIn(Collection<OrderStatus> statuses);
 
+    @Query("SELECT o.status, COUNT(o) FROM Order o GROUP BY o.status")
+    List<Object[]> countGroupedByStatus();
+
     @Query("""
             SELECT COALESCE(SUM(o.totalAmount), 0)
             FROM Order o
@@ -67,12 +74,12 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findTopRecentOrders(Pageable pageable);
 
     @Query("""
-            SELECT o FROM Order o
+            SELECT o.createdAt, o.totalAmount FROM Order o
             WHERE o.createdAt >= :since
               AND o.status <> com.shopsphere.order.OrderStatus.CANCELLED
             ORDER BY o.createdAt ASC
             """)
-    List<Order> findOrdersSince(@Param("since") Instant since);
+    List<Object[]> findOrderTotalsSince(@Param("since") Instant since);
 
     @Query("""
             SELECT COUNT(oi) > 0

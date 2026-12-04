@@ -54,6 +54,13 @@ public class UploadService {
         if (contentType == null || !ALLOWED_CONTENT_TYPES.contains(contentType.toLowerCase())) {
             throw new BadRequestException("Only JPEG, PNG, WEBP, and AVIF images are supported");
         }
+        try {
+            if (!hasValidImageSignature(file.getBytes(), contentType.toLowerCase())) {
+                throw new BadRequestException("File contents do not match a supported image format");
+            }
+        } catch (IOException e) {
+            throw new BadRequestException("Failed to read uploaded image");
+        }
 
         if (imageKitService.isConfigured()) {
             ImageKitService.UploadResult result = imageKitService.upload(file);
@@ -121,6 +128,20 @@ public class UploadService {
         } catch (IOException e) {
             throw new BadRequestException("Failed to store uploaded image");
         }
+    }
+
+    private boolean hasValidImageSignature(byte[] bytes, String contentType) {
+        if (bytes == null || bytes.length < 12) {
+            return false;
+        }
+        return switch (contentType) {
+            case "image/jpeg" -> (bytes[0] & 0xFF) == 0xFF && (bytes[1] & 0xFF) == 0xD8 && (bytes[2] & 0xFF) == 0xFF;
+            case "image/png" -> (bytes[0] & 0xFF) == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47;
+            case "image/webp" -> bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F'
+                    && bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P';
+            case "image/avif" -> bytes[4] == 'f' && bytes[5] == 't' && bytes[6] == 'y' && bytes[7] == 'p';
+            default -> false;
+        };
     }
 
     private String sha1Hex(String value) {

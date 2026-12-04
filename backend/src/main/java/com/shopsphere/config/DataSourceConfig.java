@@ -143,6 +143,8 @@ public class DataSourceConfig {
         config.setMaximumPoolSize(Math.max(1, maxPoolSize));
         config.setMinimumIdle(Math.max(0, Math.min(minIdle, maxPoolSize)));
         config.setConnectionTimeout(Math.max(1_000, connectionTimeoutMs));
+        config.setIdleTimeout(240_000L);
+        config.setMaxLifetime(480_000L);
         return new HikariDataSource(config);
     }
 }
